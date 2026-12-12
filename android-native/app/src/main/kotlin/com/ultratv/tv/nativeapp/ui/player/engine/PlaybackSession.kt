@@ -142,6 +142,10 @@ class PlaybackSession(
 ) {
     private val _state = MutableStateFlow(SessionState())
     val state: StateFlow<SessionState> = _state.asStateFlow()
+
+    /** En-têtes du flux en cours, user-agent compris : ce qu'un lecteur externe doit envoyer pour être accepté. */
+    val externalHeaders: Map<String, String>
+        get() = launchedHeaders.filterKeys { !it.equals("User-Agent", ignoreCase = true) } + ("User-Agent" to launchedUa)
     private val _notices = MutableSharedFlow<Notice>(extraBufferCapacity = 4)
     val notices: SharedFlow<Notice> = _notices.asSharedFlow()
 

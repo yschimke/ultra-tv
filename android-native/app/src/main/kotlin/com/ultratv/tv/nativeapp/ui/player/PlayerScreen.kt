@@ -5,7 +5,6 @@ import com.ultratv.tv.nativeapp.data.db.countLive
 import androidx.compose.ui.draw.alpha
 import kotlinx.coroutines.flow.distinctUntilChanged
 import android.content.Intent
-import android.net.Uri
 import android.widget.FrameLayout
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
@@ -1793,7 +1792,7 @@ fun PlayerScreen(url: String, title: String, onBack: () -> Unit, onHome: (() -> 
             onAspect = { aspect = it }, onSpeed = { speed = it }, onStats = { statsOpen = !statsOpen },
             onSleep = { min -> sleepDeadline = if (min > 0) System.currentTimeMillis() + min * 60_000L else 0L },
             onSwitch = { c -> session.switchTo(c) }, onBuffer = { b -> session.setBufferPreset(b) },
-            onExternal = { runCatching { context.startActivity(Intent.createChooser(Intent(Intent.ACTION_VIEW).apply { setDataAndType(Uri.parse(currentUrl), "video/*"); flags = Intent.FLAG_ACTIVITY_NEW_TASK }, S.recordingsOpenWith)) } },
+            onExternal = { runCatching { context.startActivity(Intent.createChooser(ExternalPlayerIntent.build(currentUrl, item?.title ?: title, session.externalHeaders), S.recordingsOpenWith)) } },
             onClose = { panel = Panel.None }, onSubsChoice = { subVm.setAutoOn(it) })
     }
 }
